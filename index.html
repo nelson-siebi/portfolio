@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nelson Siebi — Développeur Full-Stack, Mobile & Architecte Systèmes</title>
+  <meta name="description" content="Portfolio de Nelson Siebi, développeur Full-Stack Web & Mobile, architecte API & systèmes de paiement et créateur de @nelsius studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0c0b;
+      --bg-elevated: #141412;
+      --bg-card: #171715;
+      --bg-glass: rgba(12, 12, 11, 0.78);
+      --ink: #f4f0e8;
+      --ink-secondary: #a8a296;
+      --ink-muted: #726d63;
+      --line: rgba(244, 240, 232, 0.09);
+      --line-strong: rgba(244, 240, 232, 0.18);
+      --accent: #c98349;
+      --accent-soft: rgba(201, 131, 73, 0.12);
+      --accent-ink: #0c0c0b;
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --font-display: "Instrument Serif", Georgia, serif;
+      --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f1ea;
+      --bg-elevated: #ece7dc;
+      --bg-card: #faf8f4;
+      --bg-glass: rgba(244, 241, 234, 0.82);
+      --ink: #151412;
+      --ink-secondary: #4e4a42;
+      --ink-muted: #7a7468;
+      --line: rgba(21, 20, 18, 0.09);
+      --line-strong: rgba(21, 20, 18, 0.2);
+      --accent: #a65f27;
+      --accent-soft: rgba(166, 95, 39, 0.1);
+      --accent-ink: #faf8f4;
+      --shadow: 0 24px 70px rgba(21, 20, 18, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background: var(--bg);
+      color: var(--ink);
+      scrollbar-color: var(--line-strong) var(--bg);
+      scrollbar-width: thin;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--line-strong);
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+      transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
+    }
+
+    /* Subtle organic tactile film grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    [data-theme="light"] body::before {
+      opacity: 0.022;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .container {
+      width: min(1240px, 100% - 40px);
+      margin-inline: auto;
+    }
+
+    /* Scroll progress hairline */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 1200;
+      transition: width 0.08s linear;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: var(--bg-glass);
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.4s var(--ease-out), border-color 0.4s var(--ease-out);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-block: 4px;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.35s var(--ease-out);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-secondary);
+      transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink-muted);
+      background: var(--bg-elevated);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* Mobile Drawer */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 70px 0 0 0;
+      background: var(--bg);
+      z-index: 890;
+      padding: 40px 24px;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+    }
+
+    .mobile-nav.open {
+      display: flex;
+    }
+
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mobile-nav-links a {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      line-height: 1.25;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .mobile-nav-links span {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .mobile-nav-foot {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(44px, 6.5vw, 84px) 0 clamp(32px, 5vw, 60px);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: clamp(20px, 3vw, 32px);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+    }
+
+    .hero-meta-accent {
+      color: var(--accent);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.9rem, 6.4vw, 5.85rem);
+      line-height: 0.98;
+      letter-spacing: -0.028em;
+      max-width: 19ch;
+      margin-bottom: clamp(24px, 3.5vw, 38px);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: end;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.35vw, 1.2rem);
+      color: var(--ink-secondary);
+      max-width: 52ch;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    .hero-lead strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 48px;
+      padding: 0 24px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: transform 0.25s var(--ease-out), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background: var(--bg-elevated);
+      transform: translateY(-1px);
+    }
+
+    /* Stats strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-top: clamp(44px, 6vw, 76px);
+    }
+
+    .stat-item {
+      padding: 28px 20px 28px 0;
+      border-right: 1px solid var(--line);
+      padding-left: 24px;
+    }
+
+    .stat-item:first-child {
+      padding-left: 0;
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* Marquee */
+    .marquee-wrap {
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+      background: var(--bg-elevated);
+      user-select: none;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 44px;
+      animation: marquee 34s linear infinite;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-sep {
+      color: var(--accent);
+      margin-left: 44px;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Sections */
+    .section {
+      padding: clamp(64px, 9vw, 128px) 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: clamp(36px, 5vw, 60px);
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--ink-secondary);
+    }
+
+    .section-sub {
+      max-width: 44ch;
+      color: var(--ink-secondary);
+      font-size: 0.96rem;
+    }
+
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .filter-btn {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: all 0.25s var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-btn:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .filter-count {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      opacity: 0.65;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(24px, 3vw, 36px);
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      group: true;
+      transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+    }
+
+    .project-card.featured {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+      padding-bottom: clamp(28px, 4vw, 48px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+    }
+
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.75s var(--ease-out), filter 0.5s ease;
+    }
+
+    .project-card:hover .project-media img {
+      transform: scale(1.045);
+    }
+
+    .project-media-index {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(12, 12, 11, 0.72);
+      color: #f4f0e8;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(244, 240, 232, 0.14);
+    }
+
+    .project-body {
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .project-card.featured .project-body {
+      padding-top: 0;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .project-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 2.5vw, 2.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      transition: color 0.25s ease;
+    }
+
+    .project-card.featured .project-title {
+      font-size: clamp(2.1rem, 3.6vw, 3.3rem);
+    }
+
+    .project-card:hover .project-title {
+      color: var(--accent);
+    }
+
+    .project-arrow {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-secondary);
+      transition: transform 0.35s var(--ease-out), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-card:hover .project-arrow {
+      transform: translate(3px, -3px);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .project-desc {
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      max-width: 56ch;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-secondary);
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--bg-elevated);
+    }
+
+    /* Expertise Accordion */
+    .expertise-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .expertise-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .expertise-trigger {
+      width: 100%;
+      padding: clamp(22px, 3vw, 32px) 0;
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 20px;
+      text-align: left;
+      transition: color 0.25s ease;
+    }
+
+    .expertise-num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    .expertise-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-weight: 400;
+    }
+
+    .expertise-plus {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s var(--ease-out), background-color 0.25s ease, border-color 0.25s ease;
+      color: var(--ink-secondary);
+    }
+
+    .expertise-item.open .expertise-plus {
+      transform: rotate(45deg);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .expertise-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.42s var(--ease-out);
+    }
+
+    .expertise-item.open .expertise-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .expertise-panel-inner {
+      overflow: hidden;
+    }
+
+    .expertise-content {
+      padding: 0 0 32px 84px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .expertise-content p {
+      color: var(--ink-secondary);
+      font-size: 0.96rem;
+      line-height: 1.75;
+    }
+
+    .expertise-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr);
+      gap: clamp(32px, 6vw, 80px);
+      align-items: start;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .about-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .about-identity {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .avatar-monogram {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-style: italic;
+      color: var(--accent);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .avatar-monogram img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-name {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      line-height: 1.1;
+    }
+
+    .about-role {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .about-kv {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      font-size: 0.88rem;
+    }
+
+    .kv-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .kv-val {
+      color: var(--ink);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .about-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .about-copy .big-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .about-copy .big-quote em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .about-copy p {
+      color: var(--ink-secondary);
+      font-size: 1rem;
+      line-height: 1.8;
+      max-width: 60ch;
+    }
+
+    /* Contact */
+    .contact-section {
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--line);
+      padding: clamp(64px, 9vw, 120px) 0 clamp(36px, 5vw, 56px);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(36px, 6vw, 72px);
+      align-items: start;
+    }
+
+    .contact-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 0.98;
+      letter-spacing: -0.028em;
+      margin-bottom: 20px;
+    }
+
+    .contact-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .contact-desc {
+      color: var(--ink-secondary);
+      font-size: 1rem;
+      max-width: 46ch;
+      margin-bottom: 32px;
+      line-height: 1.75;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      transition: color 0.25s ease;
+    }
+
+    .contact-link-row:hover {
+      color: var(--accent);
+    }
+
+    .contact-link-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .contact-link-val {
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 3vw, 36px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .field textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .form-status {
+      font-size: 0.86rem;
+      color: var(--accent);
+      min-height: 20px;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: clamp(48px, 6vw, 72px);
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    /* Modal / Case Study Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: rgba(8, 8, 7, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease-out);
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-drawer {
+      width: min(720px, 100%);
+      height: 100%;
+      background: var(--bg);
+      border-left: 1px solid var(--line-strong);
+      overflow-y: auto;
+      padding: clamp(24px, 4vw, 44px);
+      transform: translateX(48px);
+      transition: transform 0.4s var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .modal-backdrop.open .modal-drawer {
+      transform: translateX(0);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-index {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .modal-cover {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--bg-card);
+    }
+
+    .modal-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+
+    .modal-desc {
+      color: var(--ink-secondary);
+      font-size: 1rem;
+      line-height: 1.78;
+    }
+
+    .modal-highlights {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 22px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-highlights h4 {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .modal-highlights li {
+      list-style: none;
+      display: flex;
+      gap: 12px;
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .modal-highlights li::before {
+      content: "—";
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .modal-nav {
+      margin-top: auto;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-nav button {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      transition: color 0.25s ease;
+    }
+
+    .modal-nav button:hover {
+      color: var(--accent);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      z-index: 1300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease-out), transform 0.28s var(--ease-out);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-bottom,
+      .project-card.featured,
+      .about-grid,
+      .contact-grid,
+      .expertise-content {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions {
+        justify-content: flex-start;
+      }
+
+      .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat-item:nth-child(2) {
+        border-right: none;
+      }
+
+      .stat-item:nth-child(3),
+      .stat-item:nth-child(4) {
+        border-top: 1px solid var(--line);
+      }
+
+      .stat-item:nth-child(3) {
+        padding-left: 0;
+      }
+
+      .expertise-content {
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        width: min(100% - 32px, 1240px);
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card.featured {
+        grid-column: span 1;
+      }
+
+      .expertise-trigger {
+        grid-template-columns: 40px minmax(0, 1fr) auto;
+        gap: 12px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .modal-drawer {
+        border-left: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Accueil Nelson Siebi">
+        nelson siebi<span class="brand-dot">.</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#projets">Projets</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#a-propos">À propos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Changer de thème" title="Changer de thème">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <path d="M4 7h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+    <div class="mobile-nav-links">
+      <a href="#projets" class="m-link">Projets <span>01</span></a>
+      <a href="#expertise" class="m-link">Expertise <span>02</span></a>
+      <a href="#a-propos" class="m-link">À propos <span>03</span></a>
+      <a href="#contact" class="m-link">Contact <span>04</span></a>
+    </div>
+    <div class="mobile-nav-foot">
+      <span>@nelsius studio</span>
+      <span>Cameroun</span>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-meta-row">
+          <span>@nelsius studio — Créateur &amp; Architecte</span>
+          <span class="hero-meta-accent">Disponible pour nouveaux projets</span>
+        </div>
+
+        <h1 class="hero-title">
+          Je conçois des <em>systèmes</em>, des API et des apps durables.
+        </h1>
+
+        <div class="hero-bottom">
+          <p class="hero-lead">
+            <strong>Nelson Siebi</strong> — Développeur Full-Stack Web &amp; Mobile, architecte de plateformes de paiement et créateur d’agents IA autonomes. Du noyau backend à l’interface finale, chaque détail est pensé pour la clarté et la vitesse.
+          </p>
+          <div class="hero-actions">
+            <a href="#projets" class="btn btn-primary" id="heroExploreBtn">
+              Explorer les projets
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary" id="heroContactBtn">Me contacter</a>
+          </div>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-item">
+            <div class="stat-value">16</div>
+            <div class="stat-label">Dépôts open-source</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">4</div>
+            <div class="stat-label">SDKs Nelsius Pay</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">6+</div>
+            <div class="stat-label">Écosystèmes maîtrisés</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">V2</div>
+            <div class="stat-label">Architecture API active</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Laravel <span class="marquee-sep">/</span></span>
+        <span>Next.js &amp; React <span class="marquee-sep">/</span></span>
+        <span>Node.js &amp; TypeScript <span class="marquee-sep">/</span></span>
+        <span>Dart &amp; Flutter <span class="marquee-sep">/</span></span>
+        <span>Python &amp; Agents IA <span class="marquee-sep">/</span></span>
+        <span>API &amp; Paiement <span class="marquee-sep">/</span></span>
+        <span>Godot 4 <span class="marquee-sep">/</span></span>
+        <span>MCP &amp; Design Systems <span class="marquee-sep">/</span></span>
+        <span>Laravel <span class="marquee-sep">/</span></span>
+        <span>Next.js &amp; React <span class="marquee-sep">/</span></span>
+        <span>Node.js &amp; TypeScript <span class="marquee-sep">/</span></span>
+        <span>Dart &amp; Flutter <span class="marquee-sep">/</span></span>
+        <span>Python &amp; Agents IA <span class="marquee-sep">/</span></span>
+        <span>API &amp; Paiement <span class="marquee-sep">/</span></span>
+        <span>Godot 4 <span class="marquee-sep">/</span></span>
+        <span>MCP &amp; Design Systems <span class="marquee-sep">/</span></span>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <section class="section" id="projets">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">01 — Travaux sélectionnés</span>
+            <h2 class="section-title">Projets <em>phares</em></h2>
+          </div>
+          <p class="section-sub">
+            Une sélection de projets publics publiés sur GitHub : infrastructure de paiement, agents IA autonomes, contrôle système et jeu arcade.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filtrer les projets">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Tous <span class="filter-count">6</span></button>
+          <button class="filter-btn" data-filter="api" role="tab" aria-selected="false">Paiement &amp; API <span class="filter-count">1</span></button>
+          <button class="filter-btn" data-filter="ai" role="tab" aria-selected="false">IA &amp; Design <span class="filter-count">2</span></button>
+          <button class="filter-btn" data-filter="systems" role="tab" aria-selected="false">Mobile &amp; Systèmes <span class="filter-count">1</span></button>
+          <button class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web &amp; Jeux <span class="filter-count">2</span></button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Expertise -->
+    <section class="section" id="expertise" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">02 — Savoir-faire</span>
+            <h2 class="section-title">Architecture &amp; <em>craft</em></h2>
+          </div>
+          <p class="section-sub">
+            Une approche complète : comprendre le produit, structurer une fondation fiable, livrer une expérience irréprochable.
+          </p>
+        </div>
+
+        <div class="expertise-list reveal" id="expertiseList">
+          <div class="expertise-item open">
+            <button class="expertise-trigger" aria-expanded="true">
+              <span class="expertise-num">01</span>
+              <span class="expertise-name">Systèmes de paiement &amp; API</span>
+              <span class="expertise-plus" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>
+              </span>
+            </button>
+            <div class="expertise-panel">
+              <div class="expertise-panel-inner">
+                <div class="expertise-content">
+                  <p>Conception d’API REST robustes, webhooks fiables, agrégation de moyens de paiement et création de SDKs officiels multi-langages prêts pour la production — illustrée par l’écosystème Nelsius Pay V2.</p>
+                  <div class="expertise-stack">
+                    <span class="tag">Laravel / PHP</span>
+                    <span class="tag">Node.js</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">Webhooks</span>
+                    <span class="tag">SDK Design</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="expertise-item">
+            <button class="expertise-trigger" aria-expanded="false">
+              <span class="expertise-num">02</span>
+              <span class="expertise-name">Agents IA &amp; automatisation</span>
+              <span class="expertise-plus" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>
+              </span>
+            </button>
+            <div class="expertise-panel">
+              <div class="expertise-panel-inner">
+                <div class="expertise-content">
+                  <p>Développement d’agents modulaires connectés au Model Context Protocol (MCP), interfaces CLI &amp; Web UI réactives, versionnement automatique et systèmes de skills réutilisables pour le design et le code.</p>
+                  <div class="expertise-stack">
+                    <span class="tag">Python</span>
+                    <span class="tag">MCP</span>
+                    <span class="tag">CLI Tools</span>
+                    <span class="tag">LLM Workflows</span>
+                    <span class="tag">Design QA</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="expertise-item">
+            <button class="expertise-trigger" aria-expanded="false">
+              <span class="expertise-num">03</span>
+              <span class="expertise-name">Mobile &amp; contrôle bas niveau</span>
+              <span class="expertise-plus" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>
+              </span>
+            </button>
+            <div class="expertise-panel">
+              <div class="expertise-panel-inner">
+                <div class="expertise-content">
+                  <p>Applications multi-plateformes rapides et communicantes sur Wi-Fi, USB, Bluetooth et Internet — pensées pour une latence minimale entre Android, Windows et Linux.</p>
+                  <div class="expertise-stack">
+                    <span class="tag">Dart / Flutter</span>
+                    <span class="tag">Android</span>
+                    <span class="tag">Linux / Windows</span>
+                    <span class="tag">Networking</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="expertise-item">
+            <button class="expertise-trigger" aria-expanded="false">
+              <span class="expertise-num">04</span>
+              <span class="expertise-name">Full-Stack Web &amp; UX soignée</span>
+              <span class="expertise-plus" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>
+              </span>
+            </button>
+            <div class="expertise-panel">
+              <div class="expertise-panel-inner">
+                <div class="expertise-content">
+                  <p>Interfaces éditoriales et applications web fluides en Next.js, React et TypeScript, avec une attention particulière portée à la typographie, au responsive mobile et à la performance.</p>
+                  <div class="expertise-stack">
+                    <span class="tag">Next.js</span>
+                    <span class="tag">React</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">CSS Architecture</span>
+                    <span class="tag">Godot 4</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="a-propos" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">03 — À propos</span>
+            <h2 class="section-title">L’ingénierie avec <em>intention</em></h2>
+          </div>
+        </div>
+
+        <div class="about-grid reveal">
+          <div class="about-card">
+            <div class="about-identity">
+              <div class="avatar-monogram">
+                <img src="https://avatars.githubusercontent.com/u/245132899?v=4" alt="Nelson Siebi" onerror="this.remove(); this.parentElement.textContent='NS';" />
+              </div>
+              <div>
+                <div class="about-name">Nelson Siebi</div>
+                <div class="about-role">@nelson-siebi • nelsius studio</div>
+              </div>
+            </div>
+
+            <div class="about-kv">
+              <div class="kv-row">
+                <span class="kv-label">Spécialité</span>
+                <span class="kv-val">Full-Stack, Mobile &amp; API</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-label">Studio</span>
+                <span class="kv-val">@nelsius studio</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-label">Projet phare</span>
+                <span class="kv-val"><a href="https://nelsiuspay.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">nelsiuspay.com ↗</a></span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-label">Base</span>
+                <span class="kv-val">Cameroun (GMT+1)</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-label">Statut</span>
+                <span class="kv-val">Ouvert aux collaborations</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-copy">
+            <div class="big-quote">
+              Moins de bruit, plus de <em>précision</em> — construire des logiciels qui tiennent dans la durée.
+            </div>
+            <p>
+              Fondateur de <strong>@nelsius studio</strong>, je travaille à l’intersection du développement produit, de l’architecture backend et de l’outillage IA. Mon objectif est simple : transformer une idée complexe en une solution claire, rapide et agréable à utiliser sur mobile comme sur ordinateur.
+            </p>
+            <p>
+              J’aime concevoir aussi bien l’infrastructure invisible (SDKs de paiement, API sécurisées, protocoles de communication faible latence) que l’expérience visible qui fait la différence au premier regard.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-grid reveal">
+          <div>
+            <span class="section-kicker">04 — Travaillons ensemble</span>
+            <h2 class="contact-title">Une idée ?<br />Parlons-en <em>simplement.</em></h2>
+            <p class="contact-desc">
+              Pour un produit web/mobile, une intégration d’API de paiement, un agent IA ou une collaboration open-source, retrouvons-nous directement sur GitHub ou écris-moi ci-contre.
+            </p>
+
+            <div class="contact-links">
+              <a href="https://github.com/nelson-siebi" target="_blank" rel="noopener noreferrer" class="contact-link-row">
+                <span class="contact-link-label">GitHub</span>
+                <span class="contact-link-val">github.com/nelson-siebi ↗</span>
+              </a>
+              <a href="https://nelsiuspay.com" target="_blank" rel="noopener noreferrer" class="contact-link-row">
+                <span class="contact-link-label">Plateforme</span>
+                <span class="contact-link-val">nelsiuspay.com ↗</span>
+              </a>
+              <button type="button" class="contact-link-row" id="copyHandleBtn">
+                <span class="contact-link-label">Copier l’identifiant</span>
+                <span class="contact-link-val">@nelson-siebi</span>
+              </button>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="field">
+              <label for="contactName">Nom</label>
+              <input id="contactName" name="name" type="text" placeholder="Ton nom ou organisation" required />
+            </div>
+            <div class="field">
+              <label for="contactEmail">Email</label>
+              <input id="contactEmail" name="email" type="email" placeholder="toi@exemple.com" required />
+            </div>
+            <div class="field">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" placeholder="Parle-moi de ton projet, de tes objectifs ou de ton délai..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              Préparer le message
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+            </button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <footer class="site-footer">
+          <span>© 2026 Nelson Siebi — @nelsius studio</span>
+          <span>Construit avec soin &amp; sobriété</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Case Study Drawer -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+    <div class="modal-drawer" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-top">
+        <span class="modal-index" id="modalIndex">Projet 01</span>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Fermer la fiche projet">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="modal-cover">
+        <img id="modalCover" src="" alt="" />
+      </div>
+
+      <div>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <div class="project-meta" style="margin-top: 10px;">
+          <span id="modalCategory"></span>
+          <span id="modalYear"></span>
+        </div>
+      </div>
+
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <div class="modal-highlights">
+        <h4>Points clés</h4>
+        <ul id="modalHighlights"></ul>
+      </div>
+
+      <div class="project-tags" id="modalTags"></div>
+
+      <div class="modal-actions" id="modalActions"></div>
+
+      <div class="modal-nav">
+        <button type="button" id="modalPrevBtn">← Précédent</button>
+        <button type="button" id="modalNextBtn">Suivant →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: "nelsius-pay",
+        index: "01",
+        featured: true,
+        title: "Nelsius Pay — Écosystème SDK V2",
+        category: "Paiement & API",
+        filter: "api",
+        year: "2026",
+        shortDesc: "Suite officielle de SDKs multi-langages (Laravel, Node.js, PHP, Python) pour intégrer l’API de paiement Nelsius Pay V2 en quelques minutes.",
+        fullDesc: "Conçu pour offrir une intégration développeur propre, typée et cohérente quel que soit le backend utilisé. L’écosystème réunit quatre SDKs maintenus en parallèle avec une documentation unifiée et des contrats d’API clairs autour de la plateforme nelsiuspay.com.",
+        highlights: [
+          "4 SDKs officiels publiés : Laravel, Node.js (TypeScript), PHP et Python",
+          "Expérience développeur homogène et gestion claire des webhooks",
+          "Architecture modulaire pensée pour la fiabilité des flux de paiement"
+        ],
+        tags: ["TypeScript", "PHP / Laravel", "Python", "REST API", "SDK"],
+        image: "./assets/nelsiuspay_cover.jpg",
+        repo: "https://github.com/nelson-siebi/nelsius-pay-laravel",
+        live: "https://nelsiuspay.com"
+      },
+      {
+        id: "vexcore",
+        index: "02",
+        featured: false,
+        title: "VexCore",
+        category: "IA & Agents",
+        filter: "ai",
+        year: "2026",
+        shortDesc: "Agent IA autonome et modulaire combinant CLI, Web UI, support MCP et versionnement automatique.",
+        fullDesc: "VexCore est un socle d’agent IA extensible conçu pour exécuter des workflows complexes de bout en bout. Il réunit une interface terminal, une interface web, l’interopérabilité MCP (Model Context Protocol), un système de skills et un versionnement intégré.",
+        highlights: [
+          "Architecture modulaire : core, tools, extensions, rules & skills",
+          "Double interface : ligne de commande (CLI) et Web UI",
+          "Prise en charge native du protocole MCP pour brancher des outils externes"
+        ],
+        tags: ["Python", "MCP", "Web UI", "CLI", "Automation"],
+        image: "./assets/vexcore_cover.jpg",
+        repo: "https://github.com/nelson-siebi/vexcore"
+      },
+      {
+        id: "rootmote",
+        index: "03",
+        featured: false,
+        title: "RootMote",
+        category: "Mobile & Systèmes",
+        filter: "systems",
+        year: "2026",
+        shortDesc: "Contrôle PC à distance ultra-faible latence et gamepad virtuel multi-plateforme via Wi-Fi, USB, Bluetooth et Internet.",
+        fullDesc: "RootMote transforme un téléphone Android en contrôleur de précision et manette virtuelle pour Windows et Linux (Ubuntu/Kali). Pensé pour minimiser la latence et fonctionner aussi bien en réseau local qu’à distance.",
+        highlights: [
+          "Support multi-transports : Wi-Fi, USB, Bluetooth et Internet",
+          "Compatible Android, Windows et distributions Linux",
+          "Conception orientée réactivité et faible empreinte réseau"
+        ],
+        tags: ["Dart / Flutter", "Android", "Linux", "Windows", "Low-Latency"],
+        image: "./assets/rootmote_cover.jpg",
+        repo: "https://github.com/nelson-siebi/rootmote"
+      },
+      {
+        id: "luzor",
+        index: "04",
+        featured: false,
+        title: "Luzor — Afro Rush",
+        category: "Jeux & 3D",
+        filter: "web",
+        year: "2026",
+        shortDesc: "Jeu de course arcade réaliste façon Blur développé sous Godot 4, mettant en scène Douala Port et des circuits internationaux.",
+        fullDesc: "Projet ambitieux de course arcade combinant ambiance urbaine nocturne, physique nerveuse et direction artistique inspirée de Douala Port et de circuits mondiaux, entièrement architecturé sous Godot 4.",
+        highlights: [
+          "Développé sous Godot 4 en GDScript",
+          "Direction artistique ancrée : Douala Port & World Circuit",
+          "Mécaniques de course arcade inspirées du classique Blur"
+        ],
+        tags: ["Godot 4", "GDScript", "Game Dev", "3D"],
+        image: "./assets/luzor_cover.jpg",
+        repo: "https://github.com/nelson-siebi/luzor"
+      },
+      {
+        id: "openchat",
+        index: "05",
+        featured: false,
+        title: "OpenChat",
+        category: "Web & Open-Source",
+        filter: "web",
+        year: "2026",
+        shortDesc: "Plateforme open-source de chat instantané et de partage de fichiers sans friction ni authentification.",
+        fullDesc: "Conçue pour échanger un message ou déposer un fichier entre appareils en quelques secondes, sans création de compte ni barrière technique. Minimaliste, rapide et pensée pour la fluidité.",
+        highlights: [
+          "Expérience immédiate sans authentification obligatoire",
+          "Partage rapide de messages et de fichiers multi-appareils",
+          "Base open-source légère en JavaScript"
+        ],
+        tags: ["JavaScript", "Web", "Real-Time", "File-Drop"],
+        image: "./assets/openchat_cover.jpg",
+        repo: "https://github.com/nelson-siebi/openchat"
+      },
+      {
+        id: "updi",
+        index: "06",
+        featured: false,
+        title: "UPDI — Design Intelligence",
+        category: "IA & Design",
+        filter: "ai",
+        year: "2026",
+        shortDesc: "Skill modulaire de design produit pour agents IA : UX research, systèmes de design, implémentation frontend et QA visuelle.",
+        fullDesc: "Universal Product Design Intelligence (UPDI) formalise un processus complet de design produit directement exploitable par des agents de code IA — de la compréhension métier jusqu’à la vérification visuelle finale.",
+        highlights: [
+          "Couvre UX research, direction artistique et design systems",
+          "Pensé pour s’intégrer aux agents de développement modernes",
+          "Inclut un contrôle qualité visuel structuré"
+        ],
+        tags: ["Product Design", "Design System", "AI Skills", "UX / QA"],
+        image: "./assets/updi_cover.jpg",
+        repo: "https://github.com/nelson-siebi/Universal-Product-Design-Intelligence-UPDI-"
+      }
+    ];
+
+    const grid = document.getElementById("projectsGrid");
+
+    function renderProjects() {
+      grid.innerHTML = PROJECTS.map((p, idx) => `
+        <article class="project-card ${p.featured ? "featured" : ""} reveal" data-filter="${p.filter}" data-index="${idx}" tabindex="0" role="button" aria-label="Voir le projet ${p.title}">
+          <div class="project-media">
+            <img src="${p.image}" alt="${p.title}" loading="${p.featured ? "eager" : "lazy"}" />
+            <span class="project-media-index">${p.index}</span>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span>${p.category}</span>
+              <span>${p.year}</span>
+            </div>
+            <div class="project-title-row">
+              <h3 class="project-title">${p.title}</h3>
+              <span class="project-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"></path></svg>
+              </span>
+            </div>
+            <p class="project-desc">${p.shortDesc}</p>
+            <div class="project-tags">
+              ${p.tags.slice(0, 4).map(t => `<span class="tag">${t}</span>`).join("")}
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".project-card").forEach(card => {
+        const open = () => openModal(Number(card.dataset.index));
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+
+      observeReveals();
+    }
+
+    // Filters
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        filterBtns.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        grid.querySelectorAll(".project-card").forEach(card => {
+          const match = filter === "all" || card.dataset.filter === filter;
+          card.classList.toggle("hidden", !match);
+          if (match) card.classList.add("in-view");
+        });
+      });
+    });
+
+    // Modal Drawer
+    const modal = document.getElementById("projectModal");
+    let activeProjectIdx = 0;
+
+    function openModal(idx) {
+      activeProjectIdx = (idx + PROJECTS.length) % PROJECTS.length;
+      const p = PROJECTS[activeProjectIdx];
+      document.getElementById("modalIndex").textContent = `Projet ${p.index} / 0${PROJECTS.length}`;
+      const cover = document.getElementById("modalCover");
+      cover.src = p.image;
+      cover.alt = p.title;
+      document.getElementById("modalTitle").textContent = p.title;
+      document.getElementById("modalCategory").textContent = p.category;
+      document.getElementById("modalYear").textContent = p.year;
+      document.getElementById("modalDesc").textContent = p.fullDesc;
+      document.getElementById("modalHighlights").innerHTML = p.highlights.map(h => `<li>${h}</li>`).join("");
+      document.getElementById("modalTags").innerHTML = p.tags.map(t => `<span class="tag">${t}</span>`).join("");
+
+      const actions = [];
+      if (p.live) {
+        actions.push(`<a href="${p.live}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visiter le site ↗</a>`);
+      }
+      actions.push(`<a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="btn ${p.live ? "btn-secondary" : "btn-primary"}">Voir sur GitHub ↗</a>`);
+      document.getElementById("modalActions").innerHTML = actions.join("");
+
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+    document.getElementById("modalPrevBtn").addEventListener("click", () => openModal(activeProjectIdx - 1));
+    document.getElementById("modalNextBtn").addEventListener("click", () => openModal(activeProjectIdx + 1));
+    modal.addEventListener("click", e => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+      if (e.key === "ArrowRight" && modal.classList.contains("open")) openModal(activeProjectIdx + 1);
+      if (e.key === "ArrowLeft" && modal.classList.contains("open")) openModal(activeProjectIdx - 1);
+    });
+
+    // Expertise Accordion
+    document.querySelectorAll(".expertise-trigger").forEach(trigger => {
+      trigger.addEventListener("click", () => {
+        const item = trigger.closest(".expertise-item");
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".expertise-item").forEach(other => {
+          other.classList.remove("open");
+          other.querySelector(".expertise-trigger").setAttribute("aria-expanded", "false");
+        });
+        if (!isOpen) {
+          item.classList.add("open");
+          trigger.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+
+    // Theme Toggle
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      try { localStorage.setItem("ns-theme", theme); } catch {}
+      themeIcon.innerHTML = theme === "light"
+        ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>'
+        : '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+    }
+
+    let savedTheme = "dark";
+    try { savedTheme = localStorage.getItem("ns-theme") || "dark"; } catch {}
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileNav = document.getElementById("mobileNav");
+
+    function toggleMobileMenu(force) {
+      const open = force !== undefined ? force : !mobileNav.classList.contains("open");
+      mobileNav.classList.toggle("open", open);
+      mobileMenuBtn.setAttribute("aria-expanded", String(open));
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+
+    mobileMenuBtn.addEventListener("click", () => toggleMobileMenu());
+    document.querySelectorAll(".m-link").forEach(a => {
+      a.addEventListener("click", () => toggleMobileMenu(false));
+    });
+
+    // Toast & Copy
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    document.getElementById("copyHandleBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("https://github.com/nelson-siebi");
+        showToast("Lien GitHub copié !");
+      } catch {
+        showToast("@nelson-siebi");
+      }
+    });
+
+    // Contact Form
+    document.getElementById("contactForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("contactName").value.trim();
+      const email = document.getElementById("contactEmail").value.trim();
+      const message = document.getElementById("contactMessage").value.trim();
+      const status = document.getElementById("formStatus");
+
+      if (!name || !email || !message) {
+        status.textContent = "Merci de remplir tous les champs.";
+        return;
+      }
+      status.textContent = `Merci ${name} ! Ton message est prêt (démo locale — à brancher sur ton endpoint mail/API).`;
+      showToast("Message validé !");
+      e.target.reset();
+    });
+
+    // Scroll Progress
+    const progress = document.getElementById("scrollProgress");
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+      progress.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    }, { passive: true });
+
+    // Scroll Reveal
+    let observer;
+    function observeReveals() {
+      if (!("IntersectionObserver" in window)) {
+        document.querySelectorAll(".reveal").forEach(el => el.classList.add("in-view"));
+        return;
+      }
+      if (!observer) {
+        observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+      }
+      document.querySelectorAll(".reveal:not(.in-view)").forEach(el => observer.observe(el));
+    }
+
+    renderProjects();
+  </script>
+</body>
+</html>
